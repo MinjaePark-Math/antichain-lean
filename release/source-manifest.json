@@ -11,7 +11,7 @@
     "LICENSE": "2ed4012a0a6d3ebf32f51ec15b710597b76bdf4f81eaead7f15e23e32d1c9ac0",
     "NOTICE.md": "42ef7895281e571323959618b6621eb26347e2fad7d6fae35768a80346942666",
     "PROOF_POLICY.md": "4978f80fc57427732e21c6800490a998427a0d8c72b6a39718874beec601ed56",
-    "README.md": "62dd7bf3833b27907997cf6abc58346b5bfa7e739378d8628fe2c246fb00eb25",
+    "README.md": "62bd366ca7b9a681905ec6761ae8c47f46ef473413740fb8052c0dd5ec5ce930",
     "verify.py": "f178dcb87a60a6b49f2f90648002f08785132c6caab7f18e5b2105dbf62911c8",
     "Antichain/AffineAlcoveGroup.lean": "8f2c7ba7668cdc8e9c6d747c2e98391b82b6e17da0f770227821a7bb4faf3290",
     "Antichain/AlcoveCover.lean": "f094c01dd4721a5ea41da5edc75e16fb140eae448756990d092da7904310e707",
@@ -225,7 +225,7 @@
     "release/verification.json.gz": "26ac45e070db4089e3ac80c115347de557befeb4e558e2014989d702aa9b6f3c",
     "scripts/axiom_audit.lean": "8c3a3b34969c26ed07a6c84f719125e74e47f8119d07a045c384b2f018a6048b",
     "scripts/build_paper.py": "41ef4a3457abdfc76580e5c83eee9ed615ed765d9df4cbc2c1dbc264b4c93fa0",
-    "scripts/check_release.py": "6956dce601e1fcd78b6faace4c80694110e7a2bd0395bff2e19ef499b6bc3f27",
+    "scripts/check_release.py": "ec3fcbf8203fe82166f175b05c9d887fc6d0cbd18c484bcfe7eaa8739f23ee56",
     "scripts/paper_snapshot.py": "1efc8f4e1602f01c16661f4e168e943dddbd924739667bc93c584fdc02366c24",
     "scripts/record_paper_numbering.py": "d50e816f2aeedcb9a883312f5eb8937fcc131e9ebe350f654c426cbe681d831d",
     "scripts/tex_markup.py": "c9df8afeb1826e65288e7651f0ac812cea5326d7f7acaeb31f38a4e4125b120d",
@@ -239,6 +239,6 @@
     "paper/figures/limit_shape_both.pdf": "f64040f92c3dbdf3a4ad4a68b8e44b82f3e842b44f2bd928704cedceaf80c2ac",
     "paper/figures/limit_shape_cube.pdf": "2dba2b46dd11f8801c5c937ddd40819ce31d2d00aec678afad4b068f72069aa5",
     "paper/figures/limit_shape_gaussian.pdf": "cd5af194cc2c4de65f93b1cab668c7ca3930d1b6de37214937ee24f03f95c2cb",
-    ".github/workflows/verify.yml": "dd8e899a9d4b74dae27f48e29e0531c105f73633a025a7499cc78d49cd655795"
+    ".github/workflows/verify.yml": "a97592a2c79f75a447276c977736232ef1aa709caa91b58163ec21f34319b4ef"
   }
 }

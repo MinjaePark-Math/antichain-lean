@@ -1,0 +1,35 @@
+name: Verify Lean and manuscript snapshot
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the published manuscript and saved audit
+        run: python3 scripts/check_release.py
+      - uses: leanprover/lean-action@v1
+        with:
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+      - name: Compile all proof modules and audit their declarations
+        run: |
+          python3 verify.py --dependency-root .lake/packages --lean "$(command -v lean)" \
+            --build-jobs 2 --audit-jobs 2
+      - name: Compare the fresh audit with the published statements
+        run: |
+          test -s logs/verification.json
+          python3 scripts/check_release.py

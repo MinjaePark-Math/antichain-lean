@@ -503,12 +503,29 @@ def main():
             raise RuntimeError(f"Audited configuration mismatch: {path}")
     actual = {r["name"]: r for r in report["declarations"]}
     check_frozen_types(ROOT / "release/statement-types.json", actual)
+    # The manuscript records the original audit date. A rebuild has its own
+    # timestamp, compiler platform and worker count, but must prove the same results.
+    retained = json.loads((ROOT / "release/verification.json").read_text(encoding="utf-8"))
+    for key in ("status", "toolchain", "mathlib_revision", "dependency_revisions",
+                "source_sha256", "configuration_sha256", "audit_source_sha256",
+                "theorem_count", "declaration_count", "allowed_axioms"):
+        if report[key] != retained[key]:
+            raise RuntimeError(f"Audit differs from the published release: {key}")
+    if not fresh and report["checked_at"] != retained["checked_at"]:
+        raise RuntimeError("Saved audit dates disagree")
+    if len(actual) != len(report["declarations"]) or len(actual) != retained["declaration_count"]:
+        raise RuntimeError("Incorrect or duplicate audited declarations")
+    for entry in retained["declarations"]:
+        name = entry["name"]
+        if (any(actual[name][key] != entry[key] for key in ("kind", "module", "unsafe", "type_sha256"))
+                or set(actual[name]["axioms"]) != set(entry["axioms"])):
+            raise RuntimeError(f"Published declaration or axiom dependencies changed: {name}")
     draft = (ROOT / "paper/main.tex").read_text(encoding="utf-8")
     original = (ROOT / "source/main.tex").read_text(encoding="utf-8")
     inventory = json.loads((ROOT / "formalization/statement-inventory.json").read_text(encoding="utf-8"))
     evidence = inventory.get("verification_evidence", {})
     expected_evidence = dict(
-        status="passed", checked_at=report["checked_at"],
+        status="passed", checked_at=retained["checked_at"],
         toolchain=report["toolchain"], mathlib_revision=report["mathlib_revision"],
         production_modules=len(report["source_sha256"]) - 1, root_module="Antichain",
         theorem_count=report["theorem_count"], declaration_count=report["declaration_count"],
@@ -521,7 +538,7 @@ def main():
     rows = coverage["statements"] + coverage.get("additional_claims", [])
     expected_rows = inventory["statements"] + inventory.get("additional_claims", [])
     for row in expected_rows + rows:
-        if row["is_proved_assertion"] and row.get("development_note") != audit_development_note(report):
+        if row["is_proved_assertion"] and row.get("development_note") != audit_development_note(retained):
             raise RuntimeError(f"Stale per-claim audit provenance: {row['id']}")
     if len(rows) != len(expected_rows) or {r["id"] for r in rows} != {r["id"] for r in expected_rows}:
         raise RuntimeError("Paper inventory and coverage disagree")
@@ -560,7 +577,7 @@ def main():
     if draft.count("\\begin{proof}[Proof idea; fully Lean-verified]") != full:
         raise RuntimeError("Proof-idea count differs from full status count")
     removed, sketches = check_proof_idea_layout(original, draft, expected_rows)
-    readable_proofs = check_proof_correspondence(ROOT, coverage, inventory, report, actual)
+    readable_proofs = check_proof_correspondence(ROOT, coverage, inventory, retained, actual)
     print(f"PASS: {len(rows)} statement mappings; {full} complete assertions without external inputs; "
           f"{coverage['counts']['verified_modulo_cited']} explicit cited-input certificates; "
           f"{removed} original proofs replaced by {sketches} proof ideas; frozen sources/types agree.")
